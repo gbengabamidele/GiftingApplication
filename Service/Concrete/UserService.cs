@@ -114,7 +114,7 @@ namespace Service.Concrete
             }
         }
 
-        public Response forgetPassword(string Password, string email)
+        public Response forgetPassword(string email, string Password)
         {
             try
             {

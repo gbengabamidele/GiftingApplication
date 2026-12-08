@@ -24,9 +24,9 @@ namespace Giftingplatfrom.Controllers
         }
 
         [HttpPost("login")]
-        public IActionResult Login(string email, string password)
+        public IActionResult Login(LoginDTO request)
         {
-            var loginResponse = _userService.Login(email, password);
+            var loginResponse = _userService.Login(request.Email,request.Password);
             return Ok(loginResponse);
         }
 
@@ -38,9 +38,9 @@ namespace Giftingplatfrom.Controllers
         }
 
         [HttpPost("forget-password")]
-        public IActionResult ForgetPassword(string email, string newPassword)
+        public IActionResult ForgetPassword(ForgetPasswordDTO request)
         {
-            var resetResponse = _userService.forgetPassword(email, newPassword);
+            var resetResponse = _userService.forgetPassword(request.Email, request.NewPassword);
             return Ok(resetResponse);
         }
 

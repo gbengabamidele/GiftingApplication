@@ -80,7 +80,7 @@ namespace Repository.Persistence.Concrete
             try
             {
                 using var conn = _sqlConnectionConfig.CreateConnection();
-                var user = conn.Get<AppUser>(email);
+                var user = conn.QueryFirstOrDefault<AppUser>("select * from AppUser where Email = @Email", new { email});
                 return user; // This will return null if the user is not found
             }
             catch (Exception)
@@ -109,7 +109,7 @@ namespace Repository.Persistence.Concrete
             try
             {
                 using var conn = _sqlConnectionConfig.CreateConnection();
-                var user = conn.Execute("update User Set Password = @Password Where Email = @Email", new { Email = email, Password = newPassword });
+                var user = conn.Execute("update AppUser Set Password = @Password Where Email = @Email", new { Email = email, Password = newPassword });
                 return user > 0;
             }
             catch (Exception)
